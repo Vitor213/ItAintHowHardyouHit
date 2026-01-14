@@ -1,28 +1,36 @@
 import AddTask from "./components/AddTask";
 import Tasks from "./components/tasks";
 import "./App.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { v4 } from "uuid";
+
 function App() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Estudar React",
-      description: "Ler a documentação oficial do React",
-      completed: false,
-    },
-    {
-      id: 2,
-      title: "Fazer compras",
-      description: "Comprar frutas, verduras e leite",
-      completed: true,
-    },
-    {
-      id: 3,
-      title: "Ler um livro",
-      description: "Ler 'O Senhor dos Anéis'",
-      completed: false,
-    },
-  ]);
+  const [tasks, setTasks] = useState(
+    JSON.parse(localStorage.getItem("tasks")) || [
+      {
+        id: 1,
+        title: "Estudar React",
+        description: "Ler a documentação oficial do React",
+        completed: false,
+      },
+      {
+        id: 2,
+        title: "Fazer compras",
+        description: "Comprar frutas, verduras e leite",
+        completed: true,
+      },
+      {
+        id: 3,
+        title: "Ler um livro",
+        description: "Ler 'O Senhor dos Anéis'",
+        completed: false,
+      },
+    ]
+  );
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   function onTaskClick(taskId) {
     const newTasks = tasks.map((task) => {
@@ -44,7 +52,7 @@ function App() {
 
   function onAddClick(title, description) {
     const newTask = {
-      id: tasks.length + 1,
+      id: v4(),
       title: title,
       description: description,
       completed: false,
